@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+/* anader1 - brand colors and fonts, available as Tailwind classes (bg-brand, text-ink, etc.) */
+@theme {
+  --color-brand: #5e2ed8;
+  --color-brand-dark: #26115c;
+  --color-brand-light: #e9deff;
+  --color-brand-50: #faf7ff;
+  --color-ink: #141414;
+  --color-ink-soft: #4a4a55;
+  --color-mint: #c0eae0;
+  --color-mint-100: #e3f3f0;
+  --color-peach: #f9efe8;
+
+  --font-display: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+/* anader1 - page defaults */
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  background-color: var(--color-brand-50);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2 {
+  font-family: var(--font-display);
+}
+
+/* anader1 - bouncing dots for the typing indicator */
+@keyframes bounce-dot {
+  0%,
+  80%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  40% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+.typing-dot {
+  animation: bounce-dot 1.2s infinite ease-in-out;
+}
+.typing-dot:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.typing-dot:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+/* anader1 - fade-in for new chat messages */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-up {
+  animation: fade-up 0.25s ease-out;
+}
+
+/* anader1 - turn off animations for users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .typing-dot,
+  .fade-up {
+    animation: none;
+  }
+}
